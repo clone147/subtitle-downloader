@@ -18,6 +18,11 @@ Bez argumentów bierze bieżący katalog i szuka w nim pliku wideo.
 2. Próbuje pobrać napisy automatycznie przez `subliminal`
 3. Dla polskich napisów odpytuje napiprojekt (hash MD5 pierwszych 10MB)
 4. Jak automaty zawiodą — otwiera OpenSubtitles w przeglądarce, znajduje pasujący release i pobiera
+5. Jak polskich napisów nie ma nigdzie — proponuje tłumaczenie lokalnym LLM-em:
+   instaluje LM Studio (jeśli brak), pobiera model EuroLLM-9B, ściąga napisy
+   w dwóch innych językach (oryginał + angielski jako referencja) i tłumaczy
+   je na polski skryptem `scripts/srt_translate.py` — timecody nie przechodzą
+   przez model, więc synchronizacja nie może się rozjechać
 
 Napisy lądują obok filmu jako `nazwa-filmu.pl.srt`.
 
@@ -32,6 +37,8 @@ Napisy lądują obok filmu jako `nazwa-filmu.pl.srt`.
 - Claude Code z dostępem do narzędzi przeglądarkowych (chrome MCP)
 - Python 3 (do `pip3 install subliminal`)
 - Opcjonalnie: `curl`, `md5` (macOS) lub `md5sum` (Linux)
+- Do tłumaczenia AI: LM Studio z serwerem na `localhost:1234` (skill
+  zainstaluje przez Homebrew, jeśli brak) i ~10 GB na model EuroLLM-9B Q8_0
 
 ## Uwagi
 
